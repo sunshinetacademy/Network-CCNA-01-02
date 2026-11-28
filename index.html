@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunshine T Academy | محاضرتا الشبكات 1 و2</title>
+<style>
+:root{
+  --navy:#101d36; --blue:#246bfd; --cyan:#21c7d9; --ink:#182338;
+  --muted:#66758d; --paper:#ffffff; --bg:#eef3fa; --line:#dce5f1;
+  --pale:#eaf2ff; --green:#13866d; --orange:#e99a31;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+a{color:#1559cf}
+.hero{background:radial-gradient(circle at 12% 15%,#244b83 0,transparent 32%),linear-gradient(135deg,#101d36,#162d50 65%,#123e58);color:white;padding:52px 22px 42px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff22;border-radius:50%;left:-100px;bottom:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#6f8cff);display:grid;place-items:center;color:#0c1b32;font-weight:900;font-size:23px;box-shadow:0 8px 24px #0003}
+.kicker{margin-top:35px;color:#7ee8f0;font-size:.9rem;font-weight:700;letter-spacing:1px}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.25;margin:8px 0 14px}
+.hero p{max-width:760px;color:#d8e7ff;font-size:1.08rem;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-tags span{border:1px solid #ffffff36;background:#ffffff0c;padding:5px 12px;border-radius:999px;font-size:.88rem}
+.layout{max-width:1100px;margin:-20px auto 50px;padding:0 18px;position:relative}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid var(--line);border-radius:18px;padding:13px 16px;box-shadow:0 12px 35px #172a4510}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{padding:8px 13px;border-radius:10px;text-decoration:none;font-weight:700;background:#f0f5fc;color:#1a355d}
+.nav a:hover{background:#dceaff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:700}
+.btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#24334a}
+main{padding-top:22px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:22px;margin:22px 0;overflow:hidden;box-shadow:0 12px 35px #172a4508}
+.lesson-head{padding:28px 30px;background:linear-gradient(120deg,#f5f8ff,#eaf4ff);border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+.number{flex:0 0 58px;height:58px;border-radius:18px;background:var(--navy);color:white;display:grid;place-items:center;font-size:1.25rem;font-weight:900}
+.lesson-head h2{margin:0;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.35;color:#12274a}
+.lesson-head p{margin:8px 0 0;color:var(--muted)}
+.content{padding:26px 30px 32px}
+h3{font-size:1.25rem;margin:28px 0 10px;color:#163c70}
+h3:first-child{margin-top:0}
+p{margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+.card{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff}
+.card h4{margin:0 0 6px;color:#193a65;font-size:1.04rem}
+.callout{background:var(--pale);border-right:4px solid var(--blue);padding:14px 17px;border-radius:12px;margin:16px 0}
+.tip{background:#eaf8f4;border-right:4px solid var(--green);padding:14px 17px;border-radius:12px;margin:16px 0}
+.warning{background:#fff5e7;border-right:4px solid var(--orange);padding:14px 17px;border-radius:12px;margin:16px 0}
+ul,ol{padding-right:24px}
+li{margin:5px 0}
+code,pre{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:embed}
+code{background:#eff3f8;padding:2px 6px;border-radius:5px;color:#173d77}
+pre{background:#101d36;color:#e7f1ff;padding:16px;border-radius:12px;overflow:auto;text-align:left;line-height:1.65}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+th,td{padding:11px 12px;border:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#edf3fb;color:#18365d}
+.pill{display:inline-block;background:#e2f7f7;color:#086b75;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:800}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.checklist input{margin-left:8px;transform:scale(1.1)}
+.quiz details{border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:9px 0;background:#fbfdff}
+.quiz summary{font-weight:750;cursor:pointer;color:#1b3c67}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:.9rem}
+@media(max-width:700px){.hero{padding:35px 18px}.layout{padding:0 10px}.toolbar{align-items:stretch}.lesson-head{padding:22px 18px;gap:12px}.number{flex-basis:48px;height:48px;border-radius:14px}.content{padding:22px 17px}.grid{grid-template-columns:1fr}.actions{width:100%}.actions button{flex:1}}
+@media print{body{background:white}.hero{padding:20px;background:#142846!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.layout{margin:0 auto;padding:0}.toolbar{box-shadow:none}.actions,.nav{display:none}.lesson{break-inside:avoid;box-shadow:none;margin:12px 0}.lesson-head,.card,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}.content{padding:18px}.lesson-head{padding:18px}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><div class="logo">ST</div><div><div>Sunshine T Academy</div><small style="color:#c9dcfa;font-weight:500">بنحوّل الحلم لكود</small></div></div>
+    <div class="kicker">NETWORKING • FOUNDATIONS</div>
+    <h1>أساسيات الشبكات<br>من الفهم إلى التطبيق</h1>
+    <p>محتوى تعليمي منظم لأول محاضرتين في كورس الشبكات: نتعرف أولًا على عالم الشبكات واستخداماته، ثم نفهم كيف تنتقل البيانات عبر طبقات OSI وTCP/IP.</p>
+    <div class="hero-tags"><span>المحاضرة الأولى: Introduction to Networking</span><span>المحاضرة الثانية: OSI & TCP/IP Models</span><span>شرح + أمثلة + تطبيق + تقييم</span></div>
+  </div>
+</header>
+<div class="layout">
+  <div class="toolbar">
+    <nav class="nav" aria-label="التنقل بين أجزاء الملف">
+      <a href="#lesson1">المحاضرة الأولى</a><a href="#lesson2">المحاضرة الثانية</a><a href="#summary">ملخص ومراجعة</a>
+    </nav>
+    <div class="actions"><button class="btn-light" onclick="window.print()">طباعة / حفظ PDF</button><button class="btn-primary" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">إظهار إجابات المراجعة</button></div>
+  </div>
+  <main>
+    <section class="lesson" id="lesson1">
+      <div class="lesson-head">
+        <div class="number">01</div>
+        <div><span class="pill">المحاضرة الأولى</span><h2>Introduction to Networking<br><span style="font-size:.72em;color:#4d6b94">مقدمة في شبكات الكمبيوتر</span></h2><p>المدة المقترحة: 90–120 دقيقة • المستوى: مبتدئ</p></div>
+      </div>
+      <div class="content">
+        <h3>1. أهداف المحاضرة</h3>
+        <p>بنهاية المحاضرة، يُتوقع أن يكون الطالب قادرًا على:</p>
+        <ul>
+          <li>شرح معنى شبكة الكمبيوتر بكلماته.</li>
+          <li>ذكر أسباب استخدام الشبكات في المنازل والمدارس والشركات.</li>
+          <li>التفريق بين LAN وWAN، وفهم فكرة الإنترنت.</li>
+          <li>تمييز الأجهزة الأساسية: Client وServer وSwitch وRouter وAccess Point.</li>
+          <li>رسم شبكة صغيرة وتحديد مكوناتها بصورة صحيحة.</li>
+        </ul>
+        <h3>2. ما هي شبكة الكمبيوتر؟</h3>
+        <p><strong>شبكة الكمبيوتر (Computer Network)</strong> هي مجموعة من الأجهزة المتصلة ببعضها لتبادل البيانات أو مشاركة الموارد باستخدام وسائل اتصال وقواعد متفق عليها تسمى <strong>Protocols</strong>.</p>
+        <div class="callout"><strong>مثال بسيط:</strong> موبايلك واللاب توب والطابعة متصلين بنفس راوتر البيت. الأجهزة دي تقدر تتبادل بيانات أو تستخدم الإنترنت من خلال الشبكة، حسب الإعدادات والصلاحيات المتاحة.</div>
+        <div class="grid">
+          <div class="card"><h4>مشاركة البيانات</h4><p>نقل ملفات أو إرسال رسائل وطلبات بين الأجهزة.</p></div>
+          <div class="card"><h4>مشاركة الموارد</h4><p>استخدام طابعة أو مساحة تخزين أو اتصال إنترنت مشترك.</p></div>
+          <div class="card"><h4>التواصل والخدمات</h4><p>تشغيل مواقع وتطبيقات واجتماعات عبر الإنترنت.</p></div>
+          <div class="card"><h4>الإدارة والحماية</h4><p>إدارة المستخدمين والوصول للموارد ومراقبة الشبكة مركزيًا.</p></div>
+        </div>
+        <h3>3. مكونات الشبكة الأساسية</h3>
+        <table>
+          <thead><tr><th>المكوّن</th><th>وظيفته ببساطة</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td>End Device / Host</td><td>جهاز يرسل أو يستقبل البيانات.</td><td>كمبيوتر، موبايل، طابعة شبكية.</td></tr>
+            <tr><td>Client</td><td>جهاز أو برنامج يطلب خدمة من جهة أخرى.</td><td>المتصفح الذي يطلب صفحة ويب.</td></tr>
+            <tr><td>Server</td><td>جهاز أو برنامج يقدم خدمة أو موردًا.</td><td>خادم موقع أو ملفات.</td></tr>
+            <tr><td>Switch</td><td>يربط أجهزة داخل الشبكة المحلية ويوجه الإطارات وفق عناوين MAC.</td><td>ربط أجهزة معمل الكمبيوتر.</td></tr>
+            <tr><td>Router</td><td>يربط شبكات مختلفة ويوجه حزم IP بينها.</td><td>ربط شبكة المنزل بمزود الإنترنت.</td></tr>
+            <tr><td>Access Point</td><td>يوفر اتصالًا لاسلكيًا بالشبكة.</td><td>نقطة Wi-Fi في المدرسة.</td></tr>
+            <tr><td>Transmission Medium</td><td>الوسيط الذي تنتقل خلاله الإشارة.</td><td>كابل Ethernet أو ألياف ضوئية أو موجات لاسلكية.</td></tr>
+          </tbody>
+        </table>
+        <div class="warning"><strong>معلومة مهمة:</strong> جهاز الراوتر المنزلي غالبًا يجمع وظائف عدة أجهزة، مثل Router وSwitch وAccess Point، لذلك قد تبدو كل الوظائف كأنها جهاز واحد.</div>
+        <h3>4. أنواع الشبكات حسب النطاق</h3>
+        <div class="grid">
+          <div class="card"><h4>LAN — Local Area Network</h4><p>شبكة ضمن نطاق محدود مثل منزل أو معمل أو مكتب.</p></div>
+          <div class="card"><h4>WAN — Wide Area Network</h4><p>شبكة تربط مواقع جغرافية متباعدة. الإنترنت مثال على شبكة عالمية مترابطة، وليس كل WAN هو الإنترنت.</p></div>
+          <div class="card"><h4>WLAN — Wireless LAN</h4><p>شبكة محلية تستخدم الاتصال اللاسلكي، مثل شبكة Wi-Fi المنزلية.</p></div>
+          <div class="card"><h4>PAN — Personal Area Network</h4><p>شبكة شخصية قصيرة المدى، مثل اتصال الهاتف بسماعة Bluetooth.</p></div>
+        </div>
+        <h3>5. ما الفرق بين الإنترنت والويب؟</h3>
+        <p><strong>الإنترنت (Internet)</strong> بنية عالمية تربط شبكات وأجهزة كثيرة ببروتوكولات مشتركة. أما <strong>الويب (World Wide Web)</strong> فهو خدمة تعمل فوق الإنترنت وتتيح الوصول إلى صفحات ومواقع عبر المتصفح باستخدام HTTP أو HTTPS.</p>
+        <p>يعني الإنترنت مش هو المتصفح، ومش كل استخدام للإنترنت يعتبر تصفح ويب؛ فالبريد الإلكتروني والألعاب والاتصالات الصوتية قد تستخدم خدمات وبروتوكولات مختلفة.</p>
+        <h3>6. شكل مبسط لشبكة منزلية</h3>
+        <pre>
+[ Laptop ] ----\
+                \
+[ Phone ] ~~~ [ Wi-Fi Router ] ---- [ Internet ]
+                /
+[ Printer ] ---/
+        </pre>
+        <p>الخط المتصل يمثل اتصالًا سلكيًا، والرمز <code>~~~</code> يمثل اتصالًا لاسلكيًا. الراوتر يربط الأجهزة المحلية بالشبكات الخارجية، وقد يحتوي على وظائف السويتش ونقطة الوصول.</p>
+        <h3>7. مثال واقعي: فتح موقع ويب</h3>
+        <ol>
+          <li>تفتح المتصفح وتكتب اسم الموقع.</li>
+          <li>يحتاج الجهاز إلى معرفة عنوان IP المرتبط باسم الموقع، عادةً عبر DNS إذا لم تكن الإجابة متاحة في الذاكرة المؤقتة.</li>
+          <li>ينشئ الجهاز اتصالًا مناسبًا بالخادم عبر الشبكة.</li>
+          <li>يرسل المتصفح طلب HTTP أو HTTPS.</li>
+          <li>يرجع الخادم الاستجابة، ويعرض المتصفح الصفحة.</li>
+        </ol>
+        <div class="tip"><strong>الفكرة التي نريدها الآن:</strong> هذه العملية تضم عدة خطوات وبروتوكولات. في المحاضرة الثانية سننظمها باستخدام نموذج الطبقات OSI وTCP/IP.</div>
+        <h3>8. تطبيق عملي داخل الفصل</h3>
+        <ol>
+          <li>اطلب من الطالب رسم شبكة المنزل أو المدرسة.</li>
+          <li>يحدد الأجهزة النهائية والراوتر والسويتش ونقطة الوصول إن وجدت.</li>
+          <li>يضع علامة على الاتصالات السلكية واللاسلكية.</li>
+          <li>يشرح كيف يصل جهازه إلى الإنترنت، وما الذي يحدث لو انقطع اتصال الراوتر بمزود الخدمة.</li>
+        </ol>
+        <h3>9. أسئلة مراجعة</h3>
+        <div class="quiz">
+          <details><summary>ما المقصود بشبكة الكمبيوتر؟</summary><p>أجهزة متصلة لتبادل البيانات أو مشاركة الموارد باستخدام وسائل اتصال وبروتوكولات.</p></details>
+          <details><summary>ما الفرق الأساسي بين Switch وRouter؟</summary><p>السويتش يربط الأجهزة داخل الشبكة المحلية ويوجه الإطارات وفق MAC، أما الراوتر فيربط شبكات IP مختلفة ويوجه الحزم بينها.</p></details>
+          <details><summary>هل الإنترنت والويب شيء واحد؟</summary><p>لا. الإنترنت هو البنية التي تربط الشبكات، والويب خدمة تعمل فوقها.</p></details>
+          <details><summary>اذكر مثالًا على LAN ومثالًا على WAN.</summary><p>LAN: شبكة معمل المدرسة. WAN: شبكة تربط فروع شركة في مدن مختلفة.</p></details>
+          <details><summary>هل كل الراوترات المنزلية تحتوي على Switch وWi-Fi؟</summary><p>ليس بالضرورة، لكن كثيرًا من أجهزة الراوتر المنزلية تجمع هذه الوظائف في جهاز واحد.</p></details>
+        </div>
+        <h3>10. الواجب</h3>
+        <ul>
+          <li>ارسم شبكة منزلية أو شبكة فصل دراسي، مع تسمية كل جهاز.</li>
+          <li>اكتب تعريفًا مختصرًا لكل من LAN وWAN وSwitch وRouter وServer.</li>
+          <li>اكتب خمس خطوات تشرح ما يحدث عند فتح موقع ويب.</li>
+        </ul>
+        <h3>11. قائمة تحقق للمدرّب</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> الطالب شرح مفهوم الشبكة بكلماته.</label></li>
+          <li><label><input type="checkbox"> ميّز بين Switch وRouter بصورة صحيحة.</label></li>
+          <li><label><input type="checkbox"> فرّق بين الإنترنت والويب.</label></li>
+          <li><label><input type="checkbox"> رسم شبكة بسيطة وشرح مسار الاتصال.</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lesson" id="lesson2">
+      <div class="lesson-head">
+        <div class="number">02</div>
+        <div><span class="pill">المحاضرة الثانية</span><h2>OSI & TCP/IP Models<br><span style="font-size:.72em;color:#4d6b94">نماذج الطبقات وكيف تنتقل البيانات</span></h2><p>المدة المقترحة: 90–120 دقيقة • المتطلبات: فهم أساسيات المحاضرة الأولى</p></div>
+      </div>
+      <div class="content">
+        <h3>1. أهداف المحاضرة</h3>
+        <p>بنهاية المحاضرة، يُتوقع أن يكون الطالب قادرًا على:</p>
+        <ul>
+          <li>شرح لماذا نقسم الاتصال الشبكي إلى طبقات.</li>
+          <li>ذكر طبقات نموذج OSI السبعة بالترتيب ووظيفة كل منها.</li>
+          <li>فهم نموذج TCP/IP وعلاقته بنموذج OSI.</li>
+          <li>شرح مفاهيم Encapsulation وDecapsulation بصورة مبسطة.</li>
+          <li>ربط بعض البروتوكولات والأجهزة بالطبقات المناسبة.</li>
+        </ul>
+        <h3>2. لماذا نحتاج إلى نماذج الطبقات؟</h3>
+        <p>تخيل أنك ترسل رسالة من هاتفك إلى خادم بعيد. هناك تطبيق يجهز البيانات، وآليات تنظم الاتصال، وعناوين تحدد الوجهة، ووسيط ينقل الإشارات. تقسيم العملية إلى طبقات يجعل التصميم أسهل في الفهم والتطوير واستكشاف الأعطال.</p>
+        <div class="callout"><strong>تشبيه:</strong> إرسال طرد يتطلب تجهيز المحتوى وتغليفه وكتابة العنوان ونقله وتسليمه. كل خطوة لها دور، لكن جميع الخطوات تعمل معًا لإيصال الطرد.</div>
+        <h3>3. نموذج OSI — الطبقات السبع</h3>
+        <table>
+          <thead><tr><th>رقم الطبقة</th><th>اسم الطبقة</th><th>وظيفتها</th><th>أمثلة ومفاهيم</th></tr></thead>
+          <tbody>
+            <tr><td>7</td><td>Application — التطبيق</td><td>توفير بروتوكولات وخدمات الشبكة التي تستخدمها التطبيقات.</td><td>HTTP، DNS، SMTP (وفق سياق البروتوكول).</td></tr>
+            <tr><td>6</td><td>Presentation — العرض</td><td>تمثيل البيانات وتحويل صيغها، وقد تشمل مفاهيميًا التشفير والضغط.</td><td>تنسيقات البيانات والترميز والضغط.</td></tr>
+            <tr><td>5</td><td>Session — الجلسة</td><td>تنظيم الحوارات والجلسات بين التطبيقات في النموذج المفاهيمي.</td><td>إدارة الجلسات والحوارات.</td></tr>
+            <tr><td>4</td><td>Transport — النقل</td><td>الاتصال بين العمليات، وتقسيم البيانات، والمنافذ؛ وتوفر TCP ميزات موثوقية.</td><td>TCP، UDP، Port Numbers.</td></tr>
+            <tr><td>3</td><td>Network — الشبكة</td><td>العنونة المنطقية وتوجيه الحزم بين الشبكات.</td><td>IP، Routers.</td></tr>
+            <tr><td>2</td><td>Data Link — ربط البيانات</td><td>نقل الإطارات على الوصلة المحلية والتعامل مع عناوين MAC.</td><td>Ethernet، MAC، Switches التقليدية.</td></tr>
+            <tr><td>1</td><td>Physical — الفيزيائية</td><td>نقل البتات كإشارات عبر وسيط مادي أو لاسلكي.</td><td>الكابلات، الموصلات، الإشارات، ومواصفات الراديو.</td></tr>
+          </tbody>
+        </table>
+        <div class="warning"><strong>تنبيه تعليمي:</strong> OSI نموذج مرجعي لفهم الاتصال، وليس وصفًا حرفيًا منفصلًا لكل جزء في الأنظمة الحديثة. بعض البروتوكولات والوظائف تمتد عبر أكثر من طبقة، لذلك تُستخدم الأمثلة هنا للتعلم وليس لتصنيف جامد في كل الحالات.</div>
+        <h3>4. نموذج TCP/IP</h3>
+        <p>نموذج TCP/IP أقرب إلى مجموعة البروتوكولات المستخدمة عمليًا في الإنترنت. يُعرض غالبًا بأربع طبقات:</p>
+        <table>
+          <thead><tr><th>طبقة TCP/IP</th><th>وظيفتها المختصرة</th><th>تقابل تقريبًا في OSI</th><th>أمثلة</th></tr></thead>
+          <tbody>
+            <tr><td>Application</td><td>خدمات التطبيقات وتبادل البيانات.</td><td>Application + Presentation + Session</td><td>HTTP، DNS، SMTP</td></tr>
+            <tr><td>Transport</td><td>اتصال العمليات عبر المنافذ.</td><td>Transport</td><td>TCP، UDP</td></tr>
+            <tr><td>Internet</td><td>العنونة والتوجيه بين الشبكات.</td><td>Network</td><td>IP، ICMP</td></tr>
+            <tr><td>Network Access / Link</td><td>الوصول إلى الوسيط ونقل البيانات على الوصلة المحلية.</td><td>Data Link + Physical</td><td>Ethernet، Wi-Fi</td></tr>
+          </tbody>
+        </table>
+        <p>بعض المراجع تعرض TCP/IP في خمس طبقات بفصل الطبقة الفيزيائية عن ربط البيانات. لذلك قد ترى رسمًا من أربع طبقات أو خمسة، وكلاهما مستخدم بحسب المرجع التعليمي.</p>
+        <h3>5. Encapsulation — تغليف البيانات</h3>
+        <p>عند إرسال البيانات، تضيف كل طبقة معلومات تحكم مناسبة. في شرح مبسط لبيانات تطبيق تستخدم TCP:</p>
+        <ol>
+          <li><strong>Application Data:</strong> بيانات التطبيق، مثل جزء من طلب ويب.</li>
+          <li><strong>Transport:</strong> تُضاف معلومات TCP، مثل أرقام المنافذ؛ فتتكون Segment.</li>
+          <li><strong>Network:</strong> تُضاف معلومات IP المصدر والوجهة؛ فتتكون Packet.</li>
+          <li><strong>Data Link:</strong> تُضاف معلومات الإطار المحلي، ومنها عناوين MAC؛ فيتكون Frame.</li>
+          <li><strong>Physical:</strong> تتحول البتات إلى إشارات تنقل عبر الوسط.</li>
+        </ol>
+        <pre>
+Application Data
+      ↓
+[TCP Header | Data]                 Segment
+      ↓
+[IP Header | TCP Header | Data]     Packet
+      ↓
+[Ethernet Header | Packet | Trailer] Frame
+      ↓
+Bits / Signals
+        </pre>
+        <p>عند الاستقبال تحدث عملية عكسية تسمى <strong>Decapsulation</strong>، حيث تُفهم معلومات كل طبقة وتُمرر البيانات إلى الطبقة الأعلى المناسبة.</p>
+        <div class="tip"><strong>نقطة مهمة:</strong> أسماء وحدات البيانات الشائعة تشمل Segment مع TCP، وDatagram مع UDP في كثير من المراجع، وPacket في طبقة IP، وFrame في طبقة ربط البيانات، وBits في الطبقة الفيزيائية. تختلف بعض المصطلحات حسب المرجع والبروتوكول.</div>
+        <h3>6. مثال: فتح موقع HTTPS</h3>
+        <table>
+          <thead><tr><th>المرحلة</th><th>ماذا يحدث؟</th></tr></thead>
+          <tbody>
+            <tr><td>Application</td><td>المتصفح ينشئ طلب HTTP، ويُستخدم DNS عادةً لمعرفة عنوان الخادم عند الحاجة.</td></tr>
+            <tr><td>Transport</td><td>في HTTPS التقليدي فوق TCP، تُستخدم TCP لإدارة الاتصال؛ أما HTTP/3 فيستخدم QUIC فوق UDP.</td></tr>
+            <tr><td>Internet / Network</td><td>تُستخدم عناوين IP لتوجيه الحزم نحو الوجهة.</td></tr>
+            <tr><td>Link / Physical</td><td>تُنقل البيانات على الوصلة المحلية ثم عبر الوسائط والشبكات المتتابعة.</td></tr>
+            <tr><td>عند الخادم</td><td>تُعالج البيانات وتعود الاستجابة عبر الشبكة إلى المتصفح.</td></tr>
+          </tbody>
+        </table>
+        <h3>7. ربط الطبقات باستكشاف الأعطال</h3>
+        <div class="grid">
+          <div class="card"><h4>مشكلة Physical / Link</h4><p>كابل غير متصل، إشارة Wi-Fi ضعيفة، أو منفذ شبكة لا يعمل.</p></div>
+          <div class="card"><h4>مشكلة Network</h4><p>عنوان IP أو Gateway غير صحيح، أو مسار توجيه غير متاح.</p></div>
+          <div class="card"><h4>مشكلة Transport</h4><p>خدمة لا تستجيب على المنفذ المتوقع، أو اتصال TCP لا يكتمل.</p></div>
+          <div class="card"><h4>مشكلة Application</h4><p>اسم نطاق لا يُحل عبر DNS، أو خطأ في التطبيق أو طلب HTTP.</p></div>
+        </div>
+        <p>الطبقات أداة لتنظيم التفكير وليست دليلًا أن كل عطل يمكن نسبه إلى طبقة واحدة فقط. ابدأ بالأدلة واختبر الفرضيات تدريجيًا.</p>
+        <h3>8. تطبيق عملي آمن</h3>
+        <ol>
+          <li>افتح موجه الأوامر أو الطرفية على جهازك.</li>
+          <li>اعرض إعدادات الشبكة باستخدام <code>ipconfig</code> على Windows أو <code>ip addr</code> على Linux.</li>
+          <li>اختبر الاتصال بعنوان معروف ومسموح باستخدام <code>ping</code>، مع العلم أن بعض الأجهزة تحجب رسائل ICMP.</li>
+          <li>افحص حل اسم نطاق باستخدام <code>nslookup example.com</code> أو <code>dig example.com</code> إذا كانت الأداة متاحة.</li>
+          <li>اربط كل ملاحظة بالجزء الذي قد يساعد في تفسيرها، دون افتراض أن اختبارًا واحدًا يثبت سلامة الاتصال بالكامل.</li>
+        </ol>
+        <h3>9. أسئلة مراجعة</h3>
+        <div class="quiz">
+          <details><summary>لماذا نستخدم نموذج الطبقات؟</summary><p>لتقسيم الاتصال إلى وظائف واضحة تسهّل الفهم والتصميم والتوافق واستكشاف الأعطال.</p></details>
+          <details><summary>كم عدد طبقات OSI؟ وما هي الطبقة الثالثة؟</summary><p>سبع طبقات، والطبقة الثالثة هي Network، وهي مسؤولة عن العنونة المنطقية والتوجيه بين الشبكات.</p></details>
+          <details><summary>ما الفرق بين MAC وIP بصورة مبسطة؟</summary><p>MAC يرتبط بواجهة الشبكة والاتصال المحلي في طبقة ربط البيانات، بينما IP عنوان منطقي يستخدم لتوجيه الحزم بين الشبكات. التفاصيل العملية قد تختلف مع المحاكاة والافتراضية.</p></details>
+          <details><summary>ما المقصود بـEncapsulation؟</summary><p>إضافة معلومات تحكم إلى بيانات الطبقات الأعلى أثناء تجهيزها للإرسال عبر الشبكة.</p></details>
+          <details><summary>هل TCP/IP دائمًا أربع طبقات؟</summary><p>لا. يُعرض غالبًا بأربع طبقات، وتعرضه بعض المناهج بخمس طبقات عند فصل Physical عن Link.</p></details>
+        </div>
+        <h3>10. الواجب</h3>
+        <ul>
+          <li>اكتب أسماء طبقات OSI السبعة بالترتيب من 1 إلى 7 مع وظيفة مختصرة لكل طبقة.</li>
+          <li>ارسم مقارنة بين طبقات OSI وTCP/IP.</li>
+          <li>اشرح Encapsulation باستخدام مثال إرسال طلب ويب.</li>
+          <li>نفّذ أمرًا واحدًا لعرض إعدادات الشبكة وأمرًا واحدًا لفحص DNS، ثم اكتب ما تعنيه النتائج.</li>
+        </ul>
+        <h3>11. قائمة تحقق للمدرّب</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> الطالب يذكر طبقات OSI بالترتيب.</label></li>
+          <li><label><input type="checkbox"> يشرح الفرق العام بين OSI وTCP/IP.</label></li>
+          <li><label><input type="checkbox"> يشرح Encapsulation وDecapsulation.</label></li>
+          <li><label><input type="checkbox"> يربط مثالًا واقعيًا بالطبقات المناسبة دون تبسيط مضلل.</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lesson" id="summary">
+      <div class="lesson-head"><div class="number">✓</div><div><h2>ملخص المحاضرتين</h2><p>المفاهيم التي يجب أن تكون واضحة قبل الانتقال للمحاضرة الثالثة.</p></div></div>
+      <div class="content">
+        <div class="grid">
+          <div class="card"><h4>المحاضرة الأولى</h4><p>فهم معنى الشبكة، وفوائدها، وأجهزتها الأساسية، وأنواعها، والفرق بين الإنترنت والويب.</p></div>
+          <div class="card"><h4>المحاضرة الثانية</h4><p>فهم الطبقات، ووظيفة كل طبقة، وعلاقة OSI بـTCP/IP، وكيف تُغلّف البيانات وتُفك عند الاستقبال.</p></div>
+        </div>
+        <h3>مصادر موثوقة للتوسع</h3>
+        <ul>
+          <li><a href="https://www.netacad.com/" target="_blank" rel="noopener">Cisco Networking Academy</a> — مواد تعليم الشبكات والتدريب العملي.</li>
+          <li><a href="https://www.rfc-editor.org/" target="_blank" rel="noopener">RFC Editor</a> — المعايير والوثائق الفنية لبروتوكولات الإنترنت.</li>
+          <li><a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">Wireshark Documentation</a> — توثيق أداة تحليل الحزم، لاستخدامها في دروس لاحقة.</li>
+        </ul>
+        <div class="callout"><strong>اقتراح للمدرّب:</strong> خصص آخر 10 دقائق في كل محاضرة لشرح الطالب للمفهوم بصوته، ثم اطلب منه رسمًا أو مثالًا من حياته اليومية. هذا يكشف الفهم الحقيقي أفضل من حفظ التعريف فقط.</div>
+      </div>
+    </section>
+  </main>
+  <footer>Sunshine T Academy • Networking Foundations • محتوى تعليمي قابل للتطوير حسب مستوى الطلاب</footer>
+</div>
+</body>
+</html>
